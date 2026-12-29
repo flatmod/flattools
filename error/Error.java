@@ -18,4 +18,8 @@ public class Error<T> {
     public String msg() {
         return err == null ? "" : err.getMessage();
     }
+
+    public Exception format(String newMessage, Object... args) {
+        return new Exception(newMessage.formatted(args), err);
+    }
 }
