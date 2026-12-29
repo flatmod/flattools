@@ -11,6 +11,7 @@ public class Errors {
 
     public static Error<Void> ignore(ThrowingRunnable r) {
         try {
+            r.run();
             return new Error<>(null, null);
         } catch (Exception e) {
             return new Error<>(null, e);
