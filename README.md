@@ -40,3 +40,26 @@ public NeoforgeMod(IEventBus bus) {
 
 Instead of forwarding a block entity type through the constructor, use `BlockEntities.typeOf(BlockState)` or 
 `BlockEntities.typeOf(ResourceLocation)`
+
+## Exceptions
+
+In the spirit of Go-ificating Java, there is a clean way to handle exceptions.
+
+```java
+var err = Errors.ignore(() -> Files.writeString("a", "a"));
+if (!err.isOk()) {
+    println(err.msg())
+}
+```
+
+## Useful types
+
+```java
+import me.jxsnack.flattools.type.Once;
+
+public class Config {
+    public final Once<Config> INSTANCE = new Once<>();
+} 
+```
+
+As the name implies, `Once` can only be set once.
