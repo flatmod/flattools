@@ -1,7 +1,7 @@
 package me.jxsnack.flattools.error;
 
 public class Errors {
-    public static <T> Error<T> ignore(ThrowingSupplier<T> r) {
+    public static <T> Error<T> handle(ThrowingSupplier<T> r) {
         try {
             return new Error<>(r.get(), null);
         } catch (Exception e) {
@@ -9,7 +9,7 @@ public class Errors {
         }
     }
 
-    public static Error<Void> ignore(ThrowingRunnable r) {
+    public static Error<Void> handle(ThrowingRunnable r) {
         try {
             r.run();
             return new Error<>(null, null);

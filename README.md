@@ -46,7 +46,7 @@ Instead of forwarding a block entity type through the constructor, use `BlockEnt
 In the spirit of Go-ificating Java, there is a clean way to handle exceptions.
 
 ```java
-var err = Errors.ignore(() -> Files.writeString("a", "a"));
+var err = Errors.handle(() -> Files.writeString("a", "a"));
 if (!err.isOk()) {
     println(err.msg())
 }
