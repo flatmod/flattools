@@ -1,0 +1,29 @@
+package me.jxsnack.flattools.error;
+
+public class Errors {
+    public static <T> Error<T> ignore(ThrowingSupplier<T> r) {
+        try {
+            return new Error<>(r.get(), null);
+        } catch (Exception e) {
+            return new Error<>(null, e);
+        }
+    }
+
+    public static Error<Void> ignore(ThrowingRunnable r) {
+        try {
+            return new Error<>(null, null);
+        } catch (Exception e) {
+            return new Error<>(null, e);
+        }
+    }
+
+    @FunctionalInterface
+    public interface ThrowingRunnable {
+        void run() throws Exception;
+    }
+
+    @FunctionalInterface
+    public interface ThrowingSupplier<T> {
+        T get() throws Exception;
+    }
+}
